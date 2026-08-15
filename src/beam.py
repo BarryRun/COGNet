@@ -148,6 +148,8 @@ class Beam(object):
             _, keys = self.sort_scores()    
             hyps = [self.get_hypothesis(k) for k in keys]
             hyps = [[self.BOS] + h for h in hyps]
+            max_len = max(len(h) for h in hyps)
+            hyps = [h + [self.PAD] * (max_len - len(h)) for h in hyps]
             dec_seq = torch.from_numpy(np.array(hyps)).long().to(self.device)
         return dec_seq
 
@@ -160,6 +162,8 @@ class Beam(object):
             keys = list(range(self.size))
             hyps = [self.get_hypothesis(k) for k in keys]
             hyps = [[self.BOS] + h for h in hyps]
+            max_len = max(len(h) for h in hyps)
+            hyps = [h + [self.PAD] * (max_len - len(h)) for h in hyps]
             dec_seq = torch.from_numpy(np.array(hyps)).long().to(self.device)
         return dec_seq
 
